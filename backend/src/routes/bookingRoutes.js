@@ -1,15 +1,21 @@
 const express = require("express");
 const router = express.Router();
-const { bookEvent, cancelBooking, getMyEvents } = require("../controllers/bookingController");
-const authMiddleware = require("../middlewares/authMiddleware");
+const {
+  bookEvent,
+  cancelBooking,
+  getMyEvents,
+} = require("../controllers/bookingController");
 
-//  Book an event
+// ✅ Fix: Correct import (singular folder + destructure)
+const { authMiddleware } = require("../middleware/authMiddleware");
+
+// Book an event
 router.post("/:id/book", authMiddleware, bookEvent);
 
-//  Cancel booking
+// Cancel booking
 router.delete("/:id/cancel", authMiddleware, cancelBooking);
 
-//  Get my booked events
+// Get my booked events
 router.get("/myevents", authMiddleware, getMyEvents);
 
 module.exports = router;
